@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Reels Maker</title>
+<style>
+body{background:#10121b;color:white;font-family:Arial;padding:20px}
+h1{color:#ff4d87}
+textarea{width:90%;padding:15px;border-radius:12px;font-size:18px}
+button{background:#ff4d87;color:white;border:none;padding:15px;width:100%;margin-top:15px;border-radius:12px;font-size:18px}
+</style>
+</head>
+<body>
+<h1>AI Reels Maker</h1>
+<p>अपनी रील का टॉपिक लिखें</p>
+<textarea id="topic" rows="5" placeholder="जैसे: Mobile Phone"></textarea>
+<button id="btn" onclick="createReel()">वीडियो बनाएँ</button>
+<p id="status"></p>
+<script>
+async function createReel(){
+const topic=document.getElementById("topic").value;
+const status=document.getElementById("status");
+const btn=document.getElementById("btn");
+if(!topic.trim()){status.innerText="पहले टॉपिक लिखें।";return;}
+status.innerText="सर्वर से संपर्क हो रहा है...";
+btn.disabled=true;
+try{
+const response=await fetch("https://ai-reels-maker-9a42.onrender.com/create-reel",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({topic})});
+const data=await response.json();
+status.innerText=data.message||"सर्वर से जवाब मिला।";
+}catch(error){status.innerText="सर्वर से कनेक्शन नहीं हो पाया।";}
+finally{btn.disabled=false;}
+}
+</script>
+</body>
+</html>
