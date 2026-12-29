@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Reels Maker</title>
+<style>
+body {
+  background:#10121b;
+  color:white;
+  font-family:Arial;
+  padding:20px;
+}
+h1 {color:#ff4d87;}
+textarea {
+  width:90%;
+  padding:15px;
+  border-radius:12px;
+  font-size:18px;
+}
+button {
+  background:#ff4d87;
+  color:white;
+  border:none;
+  padding:15px;
+  width:100%;
+  margin-top:15px;
+  border-radius:12px;
+  font-size:18px;
+}
+</style>
+</head>
+<body>
+
+<h1>AI Reels Maker</h1>
+<p>अपनी रील का टॉपिक लिखें</p>
+
+<textarea id="topic" rows="5"
+placeholder="जैसे: Mobile Phone"></textarea>
+
+<button onclick="createReel()">
+वीडियो बनाएँ
+</button>
+
+<p id="status"></p>
+
+<script>
+function createReel(){
+  let topic = document.getElementById("topic").value;
+  let status = document.getElementById("status");
+
+  if(!topic.trim()){
+    status.innerText = "पहले टॉपिक लिखें।";
+    return;
+  }
+
+  status.innerText =
+    "टॉपिक: " + topic + " — वीडियो सिस्टम अभी जोड़ा नहीं गया है।";
+}
+</script>
+
+</body>
+</html>
